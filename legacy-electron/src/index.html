@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>启动项</title>
+  <link rel="stylesheet" href="styles/glass.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <canvas id="glass-canvas" aria-hidden="true"></canvas>
+
+  <div id="app">
+    <header class="titlebar">
+      <div class="traffic">
+        <button class="tl tl-close" id="btn-close" title="关闭" tabindex="-1"></button>
+        <button class="tl tl-min" id="btn-min" title="最小化" tabindex="-1"></button>
+        <button class="tl tl-max" id="btn-max" title="最大化 / 还原" tabindex="-1"></button>
+      </div>
+      <div class="titlebar-name">启动项</div>
+
+      <div class="toolbar">
+        <button class="lg-btn tb-btn" id="btn-add" data-glass="button" data-interactive>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>添加启动项</span>
+        </button>
+        <button class="lg-btn tb-btn" id="btn-refresh" data-glass="button" data-interactive>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg>
+          <span>刷新</span>
+        </button>
+        <label class="glass-search" data-glass="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+          <input id="search" type="search" placeholder="搜索启动项" spellcheck="false" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="titlebar-status" id="status-text">正在读取…</div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" data-glass="panel">
+        <div class="side-scroll">
+          <div class="side-group-label">启动项</div>
+          <nav id="nav-filters"></nav>
+          <div class="side-group-label">来源</div>
+          <nav id="nav-sources"></nav>
+        </div>
+        <div class="side-footer">
+          <div class="side-group-label">背景</div>
+          <div class="scene-seg" id="scene-seg">
+            <button type="button" data-scene="wallpaper">壁纸</button>
+            <button type="button" data-scene="aurora">极光</button>
+            <button type="button" data-scene="pick">选图…</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="list-panel" data-glass="panel">
+        <header class="list-head">
+          <div>
+            <h1 id="list-title">全部启动项</h1>
+            <p id="list-sub">正在读取…</p>
+          </div>
+          <span class="list-badge" id="list-badge">0</span>
+        </header>
+        <div class="item-list" id="item-list"></div>
+      </section>
+
+      <section class="detail-panel" data-glass="panel" id="detail"></section>
+    </main>
+  </div>
+
+  <div id="toast-host"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

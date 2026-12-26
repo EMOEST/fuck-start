@@ -1,0 +1,14 @@
+{
+  "name": "liquid-glass-startup",
+  "productName": "启动项",
+  "version": "0.1.0",
+  "private": true,
+  "description": "液态玻璃风格 Windows 自启动管理框架（Electron + WebGL2，复刻 AndroidLiquidGlass/Backdrop 的折射管线）",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

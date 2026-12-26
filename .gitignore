@@ -1,0 +1,17 @@
+.gradle/
+build/
+.kotlin/
+*.iml
+.idea/
+
+# 旧版 Electron/JS 实现的依赖（仅归档保留）
+legacy-electron/node_modules/
+
+# 本机杂物 / 私人文件（不进仓库）
+/PATH
+/微信图片_*.jpg
+*.log
+hs_err_pid*
+Thumbs.db
+.DS_Store
+local.properties

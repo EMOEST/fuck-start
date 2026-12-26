@@ -1,0 +1,78 @@
+/* Liquid Glass framework base styles.
+   Glass surfaces themselves are painted by the WebGL engine (glass/engine.js);
+   DOM elements must stay transparent and only describe layout + shape (border-radius). */
+
+[data-glass] {
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.lg-btn {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: transparent;
+  cursor: default;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.lg-btn:focus-visible {
+  outline: 2px solid rgba(48, 209, 88, 0.65);
+  outline-offset: 2px;
+}
+.lg-btn svg {
+  display: block;
+  flex: none;
+}
+
+/* press swell: the engine adds lens dispersion + blur melt via the press spring */
+[data-interactive] {
+  transition: transform 0.32s cubic-bezier(0.2, 1.15, 0.3, 1);
+  will-change: transform;
+}
+[data-interactive]:active {
+  transform: scale(1.05);
+}
+
+/* ---------- LiquidSwitch (port of LiquidToggle) ---------- */
+.lgs {
+  position: relative;
+  width: 72px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: default;
+  outline: none;
+  flex: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+}
+.lgs:focus-visible {
+  outline: 2px solid rgba(48, 209, 88, 0.65);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+.lgs-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  /* painted by the glass engine (tinted capsule), not by CSS, so the knob
+     glass on the canvas stays visible above it */
+}
+.lgs-knob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  pointer-events: none;
+  will-change: transform;
+}
